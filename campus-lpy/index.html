@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的大学第一站 · 个人校园生活工作台</title>
+<style>
+:root{
+  --green:#16a34a; --green-2:#22c55e; --green-soft:#ecfdf5; --green-deep:#065f46;
+  --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f8f7; --card:#ffffff;
+  --red:#dc2626; --amber:#d97706; --blue:#2563eb;
+  --radius:18px; --shadow:0 8px 24px rgba(16,185,129,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55;
+  background-image: radial-gradient(circle at 12% 0%, rgba(34,197,94,.10), transparent 42%),
+                    radial-gradient(circle at 88% 100%, rgba(16,185,129,.08), transparent 40%);
+}
+button{font-family:inherit}
+.hidden{display:none !important}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(16,185,129,.14);
+}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--green-deep);font-size:17px;white-space:nowrap}
+.brand .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--green-2),var(--green));display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 4px 12px rgba(22,163,74,.32)}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.5px}
+.nav{display:flex;gap:4px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  border:0;background:transparent;padding:8px 13px;border-radius:999px;font-size:13.5px;color:#374151;
+  cursor:pointer;white-space:nowrap;position:relative;transition:.18s;
+}
+.nav button:hover{background:var(--green-soft);color:var(--green-deep)}
+.nav button.active{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(22,163,74,.25)}
+.nav .badge-new{position:absolute;top:1px;right:2px;background:#f97316;color:#fff;font-size:9px;padding:1px 4px;border-radius:999px;transform:scale(.9)}
+.topbar .spacer{flex:1}
+.week-chip{background:var(--green-soft);color:var(--green-deep);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+
+/* ---------- layout ---------- */
+main{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 0 16px;flex-wrap:wrap}
+.page-head h1{margin:0;font-size:22px;letter-spacing:.5px}
+.page-head p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.btn{
+  border:0;border-radius:12px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:.18s;
+  background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;box-shadow:0 5px 14px rgba(22,163,74,.24);
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--green-deep);border:1px solid rgba(22,163,74,.28);box-shadow:none}
+.btn.small{padding:6px 11px;font-size:12px;border-radius:10px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid rgba(220,38,38,.28);box-shadow:none}
+
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(16,185,129,.10)}
+.card-pad{padding:18px 20px}
+h2.section{font-size:15px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2.section::before{content:"";width:4px;height:15px;border-radius:4px;background:linear-gradient(180deg,var(--green-2),var(--green))}
+h2.section .hint{font-size:12px;color:var(--muted);font-weight:500;margin-left:4px}
+
+/* ---------- home ---------- */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.hello{padding:22px 24px;background:linear-gradient(135deg,#0f7a45 0%,#16a34a 48%,#34d399 100%);color:#fff;position:relative;overflow:hidden}
+.hello::after{content:"";position:absolute;right:-40px;top:-40px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.13)}
+.hello::before{content:"";position:absolute;right:36px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hello .date{font-size:12.5px;opacity:.9;letter-spacing:.4px}
+.hello h1{margin:7px 0 4px;font-size:25px;letter-spacing:1px}
+.hello p{margin:0;opacity:.92;font-size:13px}
+.hello .hero-stats{display:flex;gap:22px;margin-top:18px;position:relative;z-index:1}
+.hello .hero-stats b{display:block;font-size:21px}
+.hello .hero-stats span{font-size:11.5px;opacity:.85}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:15px 16px;display:flex;flex-direction:column;gap:3px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:22px;font-weight:800;color:var(--green-deep)}
+.stat .v small{font-size:11px;color:var(--muted);font-weight:500}
+.home-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:16px;margin-top:16px}
+.today-list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#fbfdfc;border:1px solid rgba(16,185,129,.12)}
+.item.soon{border-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 2px rgba(245,158,11,.10) inset}
+.item .time{min-width:78px;font-weight:700;color:var(--green-deep);font-size:12.5px}
+.item .time small{display:block;color:var(--muted);font-weight:500}
+.item .body{flex:1;min-width:0}
+.item .name{font-weight:700;font-size:14px}
+.item .meta{color:var(--muted);font-size:12px;margin-top:2px}
+.item .flag{font-size:11px;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.item .flag.red{background:#fee2e2;color:#991b1b}
+.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;background:#fafafa;border-radius:12px;border:1px dashed var(--line)}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{padding:14px;border-radius:14px;background:#fbfdfc;border:1px solid rgba(16,185,129,.12);cursor:pointer;transition:.18s}
+.quick:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,185,129,.12);border-color:rgba(22,163,74,.3)}
+.quick .ico{width:34px;height:34px;border-radius:10px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.quick b{font-size:13.5px}
+.quick p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
+
+/* ---------- timetable ---------- */
+.timetable-wrap{overflow-x:auto;padding:6px 6px 10px}
+table.timetable{border-collapse:separate;border-spacing:6px;width:100%;min-width:780px}
+table.timetable th{font-size:12px;color:var(--muted);font-weight:600;padding:2px 4px 8px}
+table.timetable th .day-today{color:var(--green-deep)}
+table.timetable td.slot{font-size:11px;color:var(--muted);text-align:center;white-space:nowrap;padding:0 3px;line-height:1.35}
+td.cell{background:#fbfdfc;border:1px solid rgba(16,185,129,.10);border-radius:12px;height:78px;vertical-align:top;padding:4px;min-width:118px}
+td.cell.today{background:#f0fdf4;border-color:rgba(22,163,74,.3)}
+.course-chip{background:linear-gradient(135deg,#eafff1,#d8f8e3);border-left:3px solid var(--green);border-radius:9px;padding:6px 7px;font-size:11.5px;height:100%;display:flex;flex-direction:column;gap:1px;color:#14532d}
+.course-chip.odd{border-left-color:#f59e0b}
+.course-chip.even{border-left-color:#3b82f6}
+.course-chip b{font-size:12px}
+.course-chip span{font-size:10.5px;color:#3f6212;line-height:1.35}
+.course-chip .del{margin-top:auto;align-self:flex-end;border:0;background:none;color:#9ca3af;cursor:pointer;font-size:11px;padding:0 2px}
+.course-chip .del:hover{color:var(--red)}
+.list-table{width:100%;border-collapse:collapse}
+.list-table th,.list-table td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+.list-table th{font-size:12px;color:var(--muted);font-weight:600}
+.list-table tr:last-child td{border-bottom:0}
+
+/* ---------- campus map ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid rgba(16,185,129,.22);background:#fff;color:#374151;border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;transition:.15s}
+.chip:hover{background:var(--green-soft)}
+.chip.active{background:linear-gradient(135deg,var(--green-2),var(--green));color:#fff;border-color:transparent;font-weight:700}
+.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.place{padding:16px;cursor:pointer;transition:.18s;display:flex;gap:12px;align-items:flex-start}
+.place:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(16,185,129,.14)}
+.place .ico{width:42px;height:42px;border-radius:13px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.place b{font-size:14px}
+.place .cat{font-size:10.5px;margin-left:6px;background:#eef6ff;color:#1d4ed8;border-radius:999px;padding:1px 7px}
+.place p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.place .dist{margin-top:6px;display:inline-flex;gap:4px;align-items:center;font-size:11px;color:var(--green-deep);background:var(--green-soft);padding:2px 8px;border-radius:999px}
+.map-strip{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px;background:#fff;border:1px dashed rgba(16,185,129,.35);border-radius:14px;padding:10px 14px;color:var(--muted);font-size:12px;align-items:center}
+.map-strip b{color:var(--green-deep)}
+
+/* ---------- social ---------- */
+.event{padding:15px 16px;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.event .datebox{width:56px;flex:none;text-align:center;background:var(--green-soft);border-radius:12px;padding:7px 4px;color:var(--green-deep)}
+.event .datebox b{display:block;font-size:19px;line-height:1.05}
+.event .datebox span{font-size:10.5px}
+.event .datebox.expired{background:#fee2e2;color:#991b1b}
+.event .datebox.today{background:#fef3c7;color:#92400e}
+.event h3{margin:0;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.event .pin{font-size:10.5px;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 8px}
+.event .expired-tag{font-size:10.5px;background:#fee2e2;color:#991b1b;border-radius:999px;padding:1px 8px}
+.event p{margin:4px 0 0;color:var(--muted);font-size:12.3px}
+.event.expired h3{color:#b91c1c;text-decoration:line-through}
+.event .actions{margin-top:8px;display:flex;gap:6px}
+
+/* ---------- gpa ---------- */
+.gpa-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.big-gpa{padding:20px;text-align:center}
+.big-gpa .g{font-size:46px;font-weight:900;color:var(--green-deep);line-height:1.1}
+.big-gpa .g small{font-size:13px;color:var(--muted);font-weight:500}
+.big-gpa .label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.rule{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.rule code{background:var(--green-soft);color:var(--green-deep);padding:1px 5px;border-radius:6px;font-family:ui-monospace,Consolas,monospace}
+
+/* ---------- express ---------- */
+.pkg{display:flex;gap:12px;align-items:center;padding:14px 16px;margin-bottom:10px}
+.pkg .company{width:52px;height:52px;border-radius:14px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#1d4ed8;flex:none;text-align:center}
+.pkg .info{flex:1;min-width:0}
+.pkg .info b{font-size:14px}
+.pkg .code{font-size:12px;color:var(--green-deep);font-weight:700;background:var(--green-soft);border-radius:8px;padding:1px 7px;margin-left:6px}
+.pkg .info p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pkg.done{opacity:.62}
+.pkg .status{font-size:11.5px;border-radius:999px;padding:2px 10px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.pkg.done .status{background:#e5e7eb;color:#4b5563}
+.pkg .del{border:0;background:none;color:#9ca3af;cursor:pointer;font-size:16px;padding:2px 4px}
+.pkg .del:hover{color:var(--red)}
+.stat-row{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.stat-row .mini{flex:1;min-width:140px;padding:13px 16px;display:flex;align-items:center;gap:10px}
+.stat-row .mini .ic{font-size:20px}
+.stat-row .mini b{font-size:20px;color:var(--green-deep)}
+.stat-row .mini span{font-size:11.5px;color:var(--muted);display:block}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.38);display:flex;align-items:center;justify-content:center;z-index:80;padding:20px}
+.modal-card{background:#fff;border-radius:20px;width:min(480px,96vw);max-height:88vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.25);padding:22px 22px 18px}
+.modal-card h3{margin:0 0 14px;font-size:17px}
+.modal-card label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+.modal-card input,.modal-card select,.modal-card textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fbfdfc;outline:none;color:var(--ink)
+}
+.modal-card input:focus,.modal-card select:focus,.modal-card textarea:focus{border-color:var(--green-2);box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.modal-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-card .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.detail-row{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.detail-row:last-child{border-bottom:0}
+.detail-row .k{color:var(--muted);width:76px;flex:none}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;bottom:42px}
+
+@media (max-width:900px){
+  .hero,.home-grid,.gpa-grid{grid-template-columns:1fr}
+  .topbar-inner{gap:10px;flex-wrap:wrap}
+  .nav{order:3;width:100%;margin-left:0}
+  .week-chip{margin-left:auto}
+  main{padding:16px 12px 56px}
+  .hello h1{font-size:21px}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo">🎒</span>
+      <span>我的大学第一站<small>MY CAMPUS · FIRST STOP</small></span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <span class="spacer"></span>
+    <span class="user-chip" style="background:#fff7ed;color:#9a3412;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;margin-right:6px">刘彭毅 · 2025111026</span>
+    <span class="week-chip" id="weekChip"></span>
+  </div>
+</header>
+
+<main>
+  <section class="view" id="view-home"></section>
+  <section class="view hidden" id="view-schedule"></section>
+  <section class="view hidden" id="view-map"></section>
+  <section class="view hidden" id="view-social"></section>
+  <section class="view hidden" id="view-gpa"></section>
+  <section class="view hidden" id="view-express"></section>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-card">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 数据层 ================= */
+const KEY = 'campus_workbench_v1';
+const SLOTS = [
+  {label:'1-2节', time:'08:00-09:40', start:480, end:580},
+  {label:'3-4节', time:'10:00-11:40', start:600, end:700},
+  {label:'5-6节', time:'14:00-15:40', start:840, end:940},
+  {label:'7-8节', time:'16:00-17:40', start:960, end:1060},
+  {label:'9-10节', time:'19:00-20:40', start:1140, end:1240}
+];
+const DAYS = ['周一','周二','周三','周四','周五','周六','周日'];
+const SEMESTER_START = '2026-09-01';
+
+const uid = () => Math.random().toString(36).slice(2, 9);
+const pad = n => String(n).padStart(2, '0');
+const fmtDate = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dstr = (off) => fmtDate(addDays(new Date(), off));
+const todayStr = () => fmtDate(new Date());
+const weekdayIndex = () => (new Date().getDay() + 6) % 7;
+
+function weekNumber(){
+  const s = new Date(SEMESTER_START + 'T00:00:00');
+  const t = new Date(todayStr() + 'T00:00:00');
+  return Math.floor((t - s) / 86400000 / 7) + 1;
+}
+function weekParity(){ return weekNumber() % 2 === 0 ? 'even' : 'odd'; }
+function parityLabel(p){ return p === 'odd' ? '单周' : p === 'even' ? '双周' : '全周'; }
+function parityMatch(course){
+  if (course.parity === 'odd') return weekParity() === 'odd';
+  if (course.parity === 'even') return weekParity() === 'even';
+  return true;
+}
+
+function seed(){
+  return {
+    courses: [
+      {id:uid(), name:'高等数学', room:'第一教学楼 A101', teacher:'李老师', day:0, slot:0, parity:'all'},
+      {id:uid(), name:'大学英语', room:'第二教学楼 B203', teacher:'王老师', day:1, slot:1, parity:'all'},
+      {id:uid(), name:'程序设计基础', room:'实验楼 302', teacher:'陈老师', day:2, slot:0, parity:'all'},
+      {id:uid(), name:'体育', room:'田径场', teacher:'张老师', day:3, slot:2, parity:'all'},
+      {id:uid(), name:'线性代数', room:'第一教学楼 A105', teacher:'刘老师', day:4, slot:1, parity:'all'},
+      {id:uid(), name:'军事理论', room:'阶梯教室 201', teacher:'赵老师', day:2, slot:3, parity:'even'}
+    ],
+    events: [
+      {id:uid(), title:'社团例会', date:dstr(0), time:'19:00', place:'学生活动中心 302', people:'摄影协会全体成员', note:'带上上周拍摄的作品，准备换届讨论。'},
+      {id:uid(), title:'班级聚餐', date:dstr(1), time:'18:00', place:'学校南门 · 老火锅', people:'计算机 2401 班', note:'AA，记得提前在群里接龙。'},
+      {id:uid(), title:'志愿服务', date:dstr(3), time:'09:00', place:'图书馆门口集合', people:'青协志愿队', note:'整理旧书，穿志愿者马甲。'},
+      {id:uid(), title:'学术讲座', date:dstr(-2), time:'14:30', place:'学术报告厅', people:'学院组织', note:'已结束，心得体会见班级群。'}
+    ],
+    grades: [
+      {id:uid(), name:'高等数学', credit:4, score:92},
+      {id:uid(), name:'大学英语', credit:3, score:85},
+      {id:uid(), name:'程序设计基础', credit:3, score:88},
+      {id:uid(), name:'线性代数', credit:3, score:76},
+      {id:uid(), name:'体育', credit:1, score:90},
+      {id:uid(), name:'军事理论', credit:2, score:78}
+    ],
+    packages: [
+      {id:uid(), company:'顺丰速运', code:'8-2-1034', station:'菜鸟驿站（东区）', note:'一个中号纸箱', status:'待取'},
+      {id:uid(), company:'中通快递', code:'3-1-2056', station:'菜鸟驿站（东区）', note:'一本教材', status:'待取'},
+      {id:uid(), company:'京东物流', code:'9-4-0071', station:'京东自提点（南门）', note:'台灯', status:'已取'}
+    ]
+  };
+}
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw){ const s = JSON.parse(raw); if(s && s.courses) return s; } }catch(e){}
+  const s = seed(); save(s); return s;
+}
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s || state)); }catch(e){} }
+let state = load();
+
+const PLACES = [
+  {ico:'🍚', name:'第一食堂', cat:'餐饮', loc:'学生活动中心西侧', hours:'06:30 - 21:00', dist:'4 分钟', note:'一层大众窗口，二层风味小炒，早餐推荐豆浆和酱香饼。'},
+  {ico:'📦', name:'菜鸟驿站', cat:'物流', loc:'东区 3 号宿舍楼下', hours:'08:00 - 20:00', dist:'2 分钟', note:'取件请出示取件码，20:00 后自助机可取件。'},
+  {ico:'🏃', name:'田径运动场', cat:'运动', loc:'校园东南角', hours:'06:00 - 22:00', dist:'6 分钟', note:'400 米标准跑道，晚上有夜跑社团活动。'},
+  {ico:'📚', name:'图书馆', cat:'学习', loc:'教学区中心广场北侧', hours:'08:00 - 22:00', dist:'8 分钟', note:'四层借阅区，考试周开放自习座位预约。'},
+  {ico:'🏫', name:'第一教学楼', cat:'教学', loc:'正门向北 200 米', hours:'07:00 - 22:00', dist:'3 分钟', note:'A 区一楼有自助打印机，大部分公共课在这里。'},
+  {ico:'🏥', name:'校医院', cat:'医疗', loc:'西区生活区 1 号楼', hours:'08:00 - 18:00', dist:'10 分钟', note:'夜间急诊请走西门，记得带校园卡。'},
+  {ico:'☕', name:'学生活动中心', cat:'生活', loc:'校园中轴线上', hours:'08:00 - 22:00', dist:'5 分钟', note:'社团办公室、咖啡角、小剧场都在这里。'},
+  {ico:'🛒', name:'校园超市', cat:'生活', loc:'东区宿舍区入口', hours:'07:00 - 23:00', dist:'2 分钟', note:'日用品、文具、水果都有，支持校园卡。'}
+];
+
+/* ================= 通用 UI ================= */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => [...root.querySelectorAll(sel)];
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 1600); }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function openModal(title, html){ $('#modalTitle').textContent = title; $('#modalBody').innerHTML = html; $('#modal').classList.remove('hidden'); }
+function closeModal(){ $('#modal').classList.add('hidden'); }
+$('#modal').addEventListener('click', e => { if(e.target.id === 'modal') closeModal(); });
+
+const TABS = [
+  {id:'home', label:'首页'},
+  {id:'schedule', label:'课程表'},
+  {id:'map', label:'校园地图'},
+  {id:'social', label:'社交提醒'},
+  {id:'gpa', label:'成绩绩点'},
+  {id:'express', label:'快递取件', isNew:true}
+];
+let currentTab = 'home';
+function renderNav(){
+  $('#nav').innerHTML = TABS.map(t => `<button class="${t.id===currentTab?'active':''}" data-tab="${t.id}">${t.label}${t.isNew?'<span class="badge-new">新</span>':''}</button>`).join('');
+  $$('#nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+}
+function switchTab(tab){
+  currentTab = tab;
+  renderNav();
+  $$('.view').forEach(v => v.classList.add('hidden'));
+  $('#view-' + tab).classList.remove('hidden');
+  const renderers = {home:renderHome, schedule:renderSchedule, map:renderMap, social:renderSocial, gpa:renderGpa, express:renderExpress};
+  renderers[tab]();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ================= 首页 ================= */
+function upcomingCoursesToday(){
+  const wd = weekdayIndex();
+  return state.courses.filter(c => c.day === wd && parityMatch(c)).sort((a,b) => a.slot - b.slot);
+}
+function minutesNow(){ const d = new Date(); return d.getHours()*60 + d.getMinutes(); }
+function renderHome(){
+  const now = minutesNow();
+  const today = todayStr();
+  const wd = weekdayIndex();
+  const courses = upcomingCoursesToday();
+  const todayEvents = state.events.filter(e => e.date === today).sort((a,b) => (a.time||'').localeCompare(b.time||''));
+  const pendingPkg = state.packages.filter(p => p.status === '待取').length;
+  const gp = computeGpa();
+  const {y,m,d} = (() => { const t = new Date(); return {y:t.getFullYear(), m:t.getMonth()+1, d:t.getDate()}; })();
+  const dateLabel = `${y}年${m}月${d}日 · ${DAYS[wd]}`;
+  $('#weekChip').textContent = `第 ${weekNumber()} 周 · ${weekNumber()%2===0?'双周':'单周'}`;
+
+  let courseItems = '';
+  if(courses.length){
+    courseItems = courses.map(c => {
+      const s = SLOTS[c.slot];
+      const soon = (s.start - now) > 0 && (s.start - now) <= 90;
+      const nowIn = now >= s.start && now <= s.end;
+      return `<div class="item ${soon ? 'soon' : ''}">
+        <div class="time">${s.time.split('-')[0]}<small>${s.label}</small></div>
+        <div class="body">
+          <div class="name">${esc(c.name)}${soon?'<span class="flag">即将上课</span>':''}${nowIn?'<span class="flag">上课中</span>':''}${c.parity!=='all'?`<span class="flag">${parityLabel(c.parity)}</span>`:''}</div>
+          <div class="meta">${esc(c.room)} · ${esc(c.teacher)}</div>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    courseItems = `<div class="empty">今天没有课程安排，好好休息，也可以去图书馆自习～</div>`;
+  }
+
+  let eventItems = '';
+  if(todayEvents.length){
+    eventItems = todayEvents.map(e => `<div class="item">
+      <div class="time">${esc(String(e.time||'').slice(0,5))}<small>${esc(e.place)}</small></div>
+      <div class="body"><div class="name">${esc(e.title)}<span class="flag">今日</span></div><div class="meta">${esc(e.people)}</div></div>
+    </div>`).join('');
+  } else {
+    eventItems = `<div class="empty">今天没有待办事项，记录一条社团活动吧。</div>`;
+  }
+
+  $('#view-home').innerHTML = `
+    <div class="hero">
+      <div class="card hello">
+        <div class="date">${dateLabel}</div>
+        <h1>刘彭毅同学，欢迎来到<br>我的大学第一站</h1>
+        <p>把课表、校园、社交和成绩都装进一个工作台，新学期从容一点。</p>
+        <div class="hero-stats">
+          <div><b>${state.courses.length}</b><span>本学期课程</span></div>
+          <div><b>${state.events.filter(e => e.date >= today).length}</b><span>待办事件</span></div>
+          <div><b>${gp.gpa.toFixed(2)}</b><span>当前绩点</span></div>
+          <div><b>${pendingPkg}</b><span>待取快递</span></div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="card stat"><span class="k">今日课程</span><span class="v">${courses.length}<small> 节</small></span></div>
+        <div class="card stat"><span class="k">加权平均分</span><span class="v">${gp.avg.toFixed(1)}<small> 分</small></span></div>
+        <div class="card stat"><span class="k">待办提醒</span><span class="v">${state.events.filter(e => e.date >= today).length}<small> 条</small></span></div>
+        <div class="card stat"><span class="k">总学分</span><span class="v">${gp.credits}<small> 学分</small></span></div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="card card-pad">
+        <div class="page-head" style="margin:0 0 12px">
+          <div><h1 style="font-size:17px">今天要处理</h1><p>首页自动展示当日课程和今日待办，临近上课会高亮提醒。</p></div>
+          <button class="btn small ghost" id="homeRefresh">刷新</button>
+        </div>
+        ${courseItems}
+        <div style="height:10px"></div>
+        ${eventItems}
+      </div>
+      <div>
+        <div class="card card-pad">
+          <h2 class="section" style="margin:0 0 12px">快捷入口</h2>
+          <div class="quick-grid">
+            <div class="quick" data-go="schedule"><div class="ico">📅</div><b>课程表</b><p>查看本周课程安排</p></div>
+            <div class="quick" data-go="map"><div class="ico">🗺️</div><b>校园地图</b><p>食堂/快递/图书馆</p></div>
+            <div class="quick" data-go="social"><div class="ico">🔔</div><b>社交提醒</b><p>社团活动与聚会</p></div>
+            <div class="quick" data-go="gpa"><div class="ico">📊</div><b>成绩绩点</b><p>加权平均分与 GPA</p></div>
+            <div class="quick" data-go="express"><div class="ico">📦</div><b>快递取件</b><p>取件码与驿站管理</p></div>
+            <div class="quick" data-go="map"><div class="ico">🏥</div><b>校园服务</b><p>校医院等信息</p></div>
+          </div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <h2 class="section" style="margin:0 0 10px">本学期规则</h2>
+          <div class="rule">
+            · 当前第 <b>${weekNumber()}</b> 周（${weekNumber()%2===0?'双周':'单周'}），单双周课程自动筛选；<br>
+            · 首页只显示当天有课、周次匹配的课程；<br>
+            · 绩点规则：<code>≥90 → 4.0</code>，<code>85-89 → 3.7</code>，<code>60-64 → 2.0</code>。
+          </div>
+        </div>
+      </div>
+    </div>`;
+  $('#homeRefresh').onclick = () => { state = load(); renderHome(); toast('已刷新'); };
+  $$('#view-home .quick').forEach(q => q.onclick = () => switchTab(q.dataset.go));
+}
+
+/* ================= 课程表 ================= */
+function renderSchedule(){
+  const wd = weekdayIndex();
+  const cw = weekNumber();
+  let head = '<tr><th style="width:74px"></th>' + DAYS.map((d,i) => `<th><span class="${i===wd?'day-today':''}">${d}${i===wd?' · 今天':''}</span></th>`).join('') + '</tr>';
+  let rows = '';
+  SLOTS.forEach((s, si) => {
+    let cells = '<td class="slot"><b>' + s.label + '</b><br>' + s.time + '</td>';
+    for(let d=0; d<7; d++){
+      const list = state.courses.filter(c => c.day===d && c.slot===si);
+      cells += `<td class="cell ${d===wd?'today':''}">` + list.map(c =>
+        `<div class="course-chip ${c.parity==='odd'?'odd':c.parity==='even'?'even':''}">
+          <b>${esc(c.name)}</b>
+          <span>${esc(c.room)}</span>
+          <span>${esc(c.teacher)}${c.parity!=='all'?' · '+parityLabel(c.parity):''}</span>
+          <button class="del" data-del="${c.id}" title="删除">✕</button>
+        </div>`).join('') + '</td>';
+    }
+    rows += `<tr>${cells}</tr>`;
+  });
+  const all = [...state.courses].sort((a,b) => a.day - b.day || a.slot - b.slot);
+  const listRows = all.map(c => `<tr>
+      <td>${DAYS[c.day]}</td><td><b>${esc(c.name)}</b></td>
+      <td>${SLOTS[c.slot].label}（${SLOTS[c.slot].time}）</td><td>${esc(c.room)}</td>
+      <td>${esc(c.teacher)}</td><td>${parityLabel(c.parity)}</td>
+      <td><button class="btn small danger" data-del2="${c.id}">删除</button></td>
+    </tr>`).join('');
+
+  $('#view-schedule').innerHTML = `
+    <div class="page-head">
+      <div><h1>课程表</h1><p>当前第 ${cw} 周（${cw%2===0?'双周':'单周'}）。录入课程名称、教室、时间、教师，并区分单双周。</p></div>
+      <button class="btn" id="addCourse">＋ 添加课程</button>
+    </div>
+    <div class="card"><div class="timetable-wrap"><table class="timetable">${head}${rows}</table></div></div>
+    <h2 class="section">全部课程 <span class="hint">共 ${all.length} 门</span></h2>
+    <div class="card card-pad">
+      <table class="list-table"><thead><tr><th>星期</th><th>课程</th><th>时间</th><th>教室</th><th>教师</th><th>周次</th><th></th></tr></thead>
+      <tbody>${listRows || '<tr><td colspan="7" class="empty">还没有课程</td></tr>'}</tbody></table>
+    </div>`;
+
+  $('#addCourse').onclick = () => openCourseForm();
+  $$('#view-schedule [data-del], #view-schedule [data-del2]').forEach(b => b.onclick = () => {
+    state.courses = state.courses.filter(c => c.id !== b.dataset.del && c.id !== b.dataset.del2);
+    save(); renderSchedule(); toast('已删除课程');
+  });
+}
+function openCourseForm(){
+  openModal('添加课程', `
+    <form id="courseForm">
+      <label>课程名称</label><input name="name" required placeholder="如：高等数学">
+      <label>教室</label><input name="room" required placeholder="如：第一教学楼 A101">
+      <div class="row2">
+        <div><label>星期</label><select name="day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select></div>
+        <div><label>节次</label><select name="slot">${SLOTS.map((s,i)=>`<option value="${i}">${s.label} ${s.time}</option>`).join('')}</select></div>
+      </div>
+      <label>授课教师</label><input name="teacher" required placeholder="如：李老师">
+      <label>单双周</label>
+      <select name="parity"><option value="all">全周</option><option value="odd">单周</option><option value="even">双周</option></select>
+      <div class="modal-actions"><button type="button" class="btn ghost" id="cancelBtn">取消</button><button class="btn" type="submit">保存</button></div>
+    </form>`);
+  $('#cancelBtn').onclick = closeModal;
+  $('#courseForm').onsubmit = e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    state.courses.push({id:uid(), name:f.get('name').trim(), room:f.get('room').trim(), teacher:f.get('teacher').trim(), day:+f.get('day'), slot:+f.get('slot'), parity:f.get('parity')});
+    save(); closeModal(); renderSchedule(); toast('课程已添加');
+  };
+}
+
+/* ================= 校园地图 ================= */
+let placeCat = '全部';
+function renderMap(){
+  const cats = ['全部', ...new Set(PLACES.map(p => p.cat))];
+  const list = PLACES.filter(p => placeCat === '全部' || p.cat === placeCat);
+  $('#view-map').innerHTML = `
+    <div class="page-head"><div><h1>校园地图导航</h1><p>食堂、快递点、运动场、图书馆、教学楼、校医院……分类筛选，点卡片看详情。</p></div></div>
+    <div class="map-strip"><b>📍 当前位置：</b>东区宿舍 3 号楼 · 步行参考距离以宿舍楼门口为起点估算</div>
+    <div class="chips" id="placeChips">${cats.map(c => `<button class="chip ${c===placeCat?'active':''}" data-cat="${c}">${c}</button>`).join('')}</div>
+    <div class="place-grid">${list.map((p,i) => {
+      const idx = PLACES.indexOf(p);
+      return `<div class="card place" data-place="${idx}">
+        <div class="ico">${p.ico}</div>
+        <div><b>${p.name}</b><span class="cat">${p.cat}</span>
+          <p>${p.loc} · ${p.hours}</p>
+          <span class="dist">🚶 步行约 ${p.dist}</span>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  $$('#placeChips .chip').forEach(c => c.onclick = () => { placeCat = c.dataset.cat; renderMap(); });
+  $$('#view-map .place').forEach(p => p.onclick = () => {
+    const d = PLACES[+p.dataset.place];
+    openModal(d.name, `
+      <div style="text-align:center;font-size:44px;margin:2px 0 6px">${d.ico}</div>
+      <div style="text-align:center;margin-bottom:12px"><span class="cat" style="font-size:12px;background:#eef6ff;color:#1d4ed8;border-radius:999px;padding:2px 10px">${d.cat}</span></div>
+      <div class="detail-row"><span class="k">位置</span><span>${d.loc}</span></div>
+      <div class="detail-row"><span class="k">开放时间</span><span>${d.hours}</span></div>
+      <div class="detail-row"><span class="k">步行距离</span><span>约 ${d.dist}</span></div>
+      <div class="detail-row"><span class="k">备注</span><span>${d.note}</span></div>
+      <div class="modal-actions"><button class="btn ghost" id="closeDetail">知道了</button></div>`);
+    $('#closeDetail').onclick = closeModal;
+  });
+}
+
+/* ================= 社交提醒 ================= */
+function eventStatus(e){
+  const t = todayStr();
+  if(e.date < t) return 'expired';
+  if(e.date === t) return 'today';
+  const diff = (new Date(e.date + 'T00:00:00') - new Date(t + 'T00:00:00')) / 86400000;
+  if(diff <= 1) return 'soon';
+  return 'upcoming';
+}
+function renderSocial(){
+  const t = todayStr();
+  const sorted = [...state.events].sort((a,b) => {
+    const sa = eventStatus(a), sb = eventStatus(b);
+    const rank = s => s === 'today' ? 0 : s === 'soon' ? 1 : s === 'upcoming' ? 2 : 3;
+    if(rank(sa) !== rank(sb)) return rank(sa) - rank(sb);
+    return (a.date + (a.time||'')).localeCompare(b.date + (b.time||''));
+  });
+  const cards = sorted.map(e => {
+    const st = eventStatus(e);
+    const d = new Date(e.date + 'T00:00:00');
+    const cls = st === 'expired' ? 'expired' : st === 'today' ? 'today' : '';
+    const datebox = st === 'expired' ? 'expired' : st === 'today' ? 'today' : '';
+    const tag = st === 'expired' ? '<span class="expired-tag">已过期</span>' : st === 'today' ? '<span class="pin">今天 · 置顶提醒</span>' : st === 'soon' ? '<span class="pin">明天 · 置顶提醒</span>' : '';
+    return `<div class="card event ${st==='expired'?'expired':''}">
+      <div class="datebox ${datebox}"><b>${pad(d.getMonth()+1)}/${pad(d.getDate())}</b><span>${esc(String(e.time||'').slice(0,5))}</span></div>
+      <div style="flex:1;min-width:0">
+        <h3>${esc(e.title)} ${tag}</h3>
+        <p>📍 ${esc(e.place)}　👥 ${esc(e.people)}</p>
+        <p>📝 ${esc(e.note || '无')}</p>
+        <div class="actions"><button class="btn small danger" data-ev-del="${e.id}">删除</button></div>
+      </div>
+    </div>`;
+  }).join('');
+  $('#view-social').innerHTML = `
+    <div class="page-head"><div><h1>社交提醒</h1><p>社团活动、聚餐等事项集中记录；到期自动置顶，过期自动标红。</p></div>
+    <button class="btn" id="addEvent">＋ 记录事项</button></div>
+    <div class="card card-pad" style="margin-bottom:14px;display:flex;gap:22px;flex-wrap:wrap">
+      <span>🗓 共 <b>${state.events.length}</b> 条</span>
+      <span>⏰ 今天 <b>${state.events.filter(e => e.date === t).length}</b> 条</span>
+      <span>📌 即将到期 <b>${state.events.filter(e => eventStatus(e) === 'upcoming').length}</b> 条</span>
+      <span style="color:#b91c1c">⚠️ 已过期 <b>${state.events.filter(e => eventStatus(e) === 'expired').length}</b> 条</span>
+    </div>
+    ${cards || '<div class="empty">还没有记录，点右上角添加一条吧。</div>'}`;
+  $('#addEvent').onclick = () => openEventForm();
+  $$('#view-social [data-ev-del]').forEach(b => b.onclick = () => {
+    state.events = state.events.filter(e => e.id !== b.dataset.evDel);
+    save(); renderSocial(); toast('已删除');
+  });
+}
+function openEventForm(){
+  openModal('记录社交事项', `
+    <form id="eventForm">
+      <label>事项名称</label><input name="title" required placeholder="如：社团例会">
+      <div class="row2">
+        <div><label>日期</label><input type="date" name="date" value="${todayStr()}" required></div>
+        <div><label>时间</label><input type="time" name="time" value="19:00"></div>
+      </div>
+      <label>地点</label><input name="place" required placeholder="如：学生活动中心 302">
+      <label>参与对象</label><input name="people" placeholder="如：摄影协会全体成员">
+      <label>备注</label><input name="note" placeholder="如：带上电脑">
+      <div class="modal-actions"><button type="button" class="btn ghost" id="cancelEv">取消</button><button class="btn" type="submit">保存</button></div>
+    </form>`);
+  $('#cancelEv').onclick = closeModal;
+  $('#eventForm').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    state.events.push({id:uid(), title:f.get('title').trim(), date:f.get('date'), time:f.get('time'), place:f.get('place').trim(), people:f.get('people').trim(), note:f.get('note').trim()});
+    save(); closeModal(); renderSocial(); toast('已记录，即将到期会置顶提醒');
+  };
+}
+
+/* ================= 成绩绩点 ================= */
+function gradePoint(score){
+  if(score >= 90) return 4.0;
+  if(score >= 85) return 3.7;
+  if(score >= 82) return 3.3;
+  if(score >= 78) return 3.0;
+  if(score >= 75) return 2.7;
+  if(score >= 72) return 2.3;
+  if(score >= 68) return 2.0;
+  if(score >= 64) return 1.5;
+  if(score >= 60) return 1.0;
+  return 0;
+}
+function computeGpa(rows){
+  rows = rows || state.grades;
+  const credits = rows.reduce((s,r) => s + r.credit, 0);
+  const weighted = rows.reduce((s,r) => s + r.credit * r.score, 0);
+  const gpa = rows.reduce((s,r) => s + r.credit * gradePoint(r.score), 0);
+  return {credits, avg: credits ? weighted/credits : 0, gpa: credits ? gpa/credits : 0};
+}
+function renderGpa(){
+  const g = computeGpa();
+  const rows = state.grades.map(r => `<tr>
+      <td>${esc(r.name)}</td><td>${r.credit}</td><td><b>${r.score}</b></td>
+      <td>${gradePoint(r.score).toFixed(1)}</td>
+      <td><button class="btn small danger" data-grade-del="${r.id}">删除</button></td>
+    </tr>`).join('');
+  $('#view-gpa').innerHTML = `
+    <div class="page-head"><div><h1>课程成绩绩点计算</h1><p>录入课程学分与成绩，自动计算加权平均分、GPA，并生成学期成绩单。</p></div>
+    <button class="btn" id="addGrade">＋ 录入成绩</button></div>
+    <div class="gpa-grid">
+      <div class="card card-pad">
+        <h2 class="section" style="margin:0 0 8px">本学期成绩单</h2>
+        <table class="list-table"><thead><tr><th>课程</th><th>学分</th><th>成绩</th><th>绩点</th><th></th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="5" class="empty">还没有成绩</td></tr>'}</tbody></table>
+        <div style="margin-top:12px;color:var(--muted);font-size:12px">共 ${state.grades.length} 门课 · 总学分 ${g.credits}</div>
+      </div>
+      <div>
+        <div class="card big-gpa">
+          <div class="label">MY GPA</div>
+          <div class="g">${g.gpa.toFixed(2)}<small> / 4.0</small></div>
+          <div style="margin-top:6px;color:var(--green-deep);font-weight:700">加权平均分 ${g.avg.toFixed(1)}</div>
+        </div>
+        <div class="card card-pad" style="margin-top:16px">
+          <h2 class="section" style="margin:0 0 8px">GPA 换算规则</h2>
+          <div class="rule">
+            <code>90-100 → 4.0</code>　<code>85-89 → 3.7</code><br>
+            <code>82-84 → 3.3</code>　<code>78-81 → 3.0</code><br>
+            <code>75-77 → 2.7</code>　<code>72-74 → 2.3</code><br>
+            <code>68-71 → 2.0</code>　<code>64-67 → 1.5</code><br>
+            <code>60-63 → 1.0</code>　<code>&lt;60 → 0</code><br>
+            GPA = Σ(课程绩点 × 学分) / Σ学分
+          </div>
+        </div>
+      </div>
+    </div>`;
+  $('#addGrade').onclick = () => openGradeForm();
+  $$('#view-gpa [data-grade-del]').forEach(b => b.onclick = () => {
+    state.grades = state.grades.filter(r => r.id !== b.dataset.gradeDel);
+    save(); renderGpa(); toast('已删除');
+  });
+}
+function openGradeForm(){
+  openModal('录入成绩', `
+    <form id="gradeForm">
+      <label>课程名称</label><input name="name" required placeholder="如：高等数学">
+      <div class="row2">
+        <div><label>学分</label><input name="credit" type="number" step="0.5" min="0.5" max="10" value="2" required></div>
+        <div><label>成绩（0-100）</label><input name="score" type="number" min="0" max="100" value="85" required></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn ghost" id="cancelGr">取消</button><button class="btn" type="submit">保存</button></div>
+    </form>`);
+  $('#cancelGr').onclick = closeModal;
+  $('#gradeForm').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const score = Math.max(0, Math.min(100, +f.get('score')));
+    state.grades.push({id:uid(), name:f.get('name').trim(), credit:+f.get('credit'), score});
+    save(); closeModal(); renderGpa(); toast('已录入，绩点已更新');
+  };
+}
+
+/* ================= 快递取件（迭代新增） ================= */
+function renderExpress(){
+  const pending = state.packages.filter(p => p.status === '待取');
+  const done = state.packages.filter(p => p.status === '已取');
+  const pkgHtml = p => `<div class="card pkg ${p.status === '已取' ? 'done' : ''}">
+      <div class="company">${esc(p.company)}</div>
+      <div class="info"><b>${esc(p.station)}</b><span class="code">${esc(p.code)}</span>
+        <p>${esc(p.note || '无备注')}</p></div>
+      <span class="status">${p.status === '待取' ? '待取件' : '已取件'}</span>
+      ${p.status === '待取' ? `<button class="btn small" data-pkg-take="${p.id}">标记已取</button>` : ''}
+      <button class="del" data-pkg-del="${p.id}" title="删除">✕</button>
+    </div>`;
+  $('#view-express').innerHTML = `
+    <div class="page-head"><div><h1>快递取件管理 <span style="font-size:11px;background:#fff7ed;color:#c2410c;border-radius:999px;padding:2px 9px;vertical-align:middle">迭代新增</span></h1><p>在原工作台基础上追加：记录快递公司、取件码、驿站与状态，取件后一键归档。</p></div>
+    <button class="btn" id="addPkg">＋ 添加快递</button></div>
+    <div class="stat-row">
+      <div class="card mini"><span class="ic">📦</span><div><b>${pending.length}</b><span>待取件</span></div></div>
+      <div class="card mini"><span class="ic">✅</span><div><b>${done.length}</b><span>已取件</span></div></div>
+      <div class="card mini"><span class="ic">🏬</span><div><b>${new Set(state.packages.map(p => p.station)).size}</b><span>涉及驿站</span></div></div>
+    </div>
+    <h2 class="section">待取件 <span class="hint">${pending.length} 件</span></h2>
+    ${pending.map(pkgHtml).join('') || '<div class="empty">没有待取的快递，去取件吧～</div>'}
+    <h2 class="section">已取件 <span class="hint">${done.length} 件</span></h2>
+    ${done.map(pkgHtml).join('') || '<div class="empty">暂无已取记录</div>'}`;
+  $('#addPkg').onclick = () => openPkgForm();
+  $$('#view-express [data-pkg-take]').forEach(b => b.onclick = () => {
+    const p = state.packages.find(x => x.id === b.dataset.pkgTake); if(p) p.status = '已取';
+    save(); renderExpress(); toast('已标记为取件');
+  });
+  $$('#view-express [data-pkg-del]').forEach(b => b.onclick = () => {
+    state.packages = state.packages.filter(x => x.id !== b.dataset.pkgDel);
+    save(); renderExpress(); toast('已删除');
+  });
+}
+function openPkgForm(){
+  openModal('添加快递', `
+    <form id="pkgForm">
+      <label>快递公司</label><select name="company"><option>顺丰速运</option><option>中通快递</option><option>圆通速递</option><option>申通快递</option><option>韵达快递</option><option>京东物流</option><option>邮政 EMS</option></select>
+      <label>取件码</label><input name="code" required placeholder="如：8-2-1034">
+      <label>驿站 / 自提点</label><input name="station" required placeholder="如：菜鸟驿站（东区）">
+      <label>备注</label><input name="note" placeholder="如：一个中号纸箱">
+      <div class="modal-actions"><button type="button" class="btn ghost" id="cancelPkg">取消</button><button class="btn" type="submit">保存</button></div>
+    </form>`);
+  $('#cancelPkg').onclick = closeModal;
+  $('#pkgForm').onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    state.packages.unshift({id:uid(), company:f.get('company'), code:f.get('code').trim(), station:f.get('station').trim(), note:f.get('note').trim(), status:'待取'});
+    save(); closeModal(); renderExpress(); toast('已添加快递');
+  };
+}
+
+/* ================= 启动 ================= */
+renderNav();
+switchTab('home');
+</script>
+</body>
+</html>
